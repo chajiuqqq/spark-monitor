@@ -1,0 +1,23 @@
+[Unit]
+Description=Node monitor site (reads metrics from local netdata parent)
+After=network-online.target netdata.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=devv
+WorkingDirectory=/home/devv/nd-site
+# 部署前请修改以下环境变量
+Environment=ND_SITE_PORT=8080
+# 服务端读取本机 netdata 的地址
+Environment=ND_NETDATA_URL=http://127.0.0.1:19999
+# 浏览器打开 netdata 面板用的地址（主节点对外 IP 或域名）
+Environment=ND_NETDATA_PUBLIC_URL=http://MONITOR_HOST:19999
+# 要监控的节点名（即 netdata 节点名），逗号分隔；留空则只监控本机
+Environment=ND_NODES=node1,node2,node3
+ExecStart=/usr/bin/python3 /home/devv/nd-site/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

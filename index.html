@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>节点监控 · 性能与能效</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">◈</div>
+    <button class="nav-btn active" data-nav="overview" title="全部节点">▦</button>
+    <button class="nav-btn" data-nav="detail" title="节点详情">◔</button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="selector">
+        <span class="dot" id="selDot"></span>
+        <select id="nodeSelect"></select>
+      </div>
+      <div class="top-right">
+        <span class="pill" id="pillPoll">每 2 秒</span>
+        <span class="pill" id="pillUpdated">—</span>
+        <span class="pill strong" id="pillTotal">— W</span>
+      </div>
+    </header>
+
+    <h1 class="page-title" id="pageTitle">性能与能效</h1>
+    <div id="view"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
